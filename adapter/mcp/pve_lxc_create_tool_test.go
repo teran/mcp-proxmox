@@ -26,8 +26,9 @@ func TestLXCCreateToolSuccess(t *testing.T) {
 	require.NotNil(t, res.StructuredContent)
 	sc, ok := res.StructuredContent.(map[string]any)
 	require.True(t, ok)
-	// The int vmid arrives as a float64 through the JSON transport.
-	assert.Equal(t, float64(203), sc["vmid"])
+	// The int vmid may arrive as float64 or json.Number depending on the
+	// go-sdk decoding version; normalize it for a version-independent compare.
+	assert.Equal(t, float64(203), asNumber(sc["vmid"]))
 }
 
 // TestLXCCreateToolErrorPropagation verifies IsError on gateway failure for

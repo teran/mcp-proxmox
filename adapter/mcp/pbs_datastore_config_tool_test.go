@@ -32,7 +32,7 @@ func TestPBSDatastoreConfigToolSuccess(t *testing.T) {
 	require.True(t, ok, "structured content should be a map")
 	assert.Equal(t, "/backup", sc["path"])
 	assert.Equal(t, "filesystem", sc["backend"])
-	assert.Equal(t, float64(7), sc["keep-daily"])
+	assert.Equal(t, float64(7), asNumber(sc["keep-daily"]))
 	assert.Equal(t, true, sc["verify-new"])
 }
 
