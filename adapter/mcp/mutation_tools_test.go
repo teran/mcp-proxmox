@@ -104,8 +104,9 @@ func TestMutationToolSuccessOutputValues(t *testing.T) {
 	create := callTool(t, sess, "pve_vm_create", map[string]any{"node": "pve1", "name": "web"})
 	cm, ok := create.StructuredContent.(map[string]any)
 	require.True(t, ok)
-	// The int VMID arrives as a float64 through the JSON transport.
-	assert.Equal(t, float64(100), cm["vmid"])
+	// The int VMID may arrive as float64 or json.Number depending on the
+	// go-sdk decoding version; normalize it for a version-independent compare.
+	assert.Equal(t, float64(100), asNumber(cm["vmid"]))
 
 	backup := callTool(t, sess, "pve_vm_backup",
 		map[string]any{"node": "pve1", "vmid": 100, "storage": "backup", "mode": "snapshot"})

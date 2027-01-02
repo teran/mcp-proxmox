@@ -16,6 +16,27 @@ import (
 	"github.com/teran/mcp-proxmox/domain/port"
 )
 
+// asNumber normalizes a JSON-decoded number (float64 or json.Number) to a
+// comparable float64 so numeric assertions are independent of the go-sdk
+// decoding version (float64 < v1.9.x, json.Number >= v1.9.1).
+func asNumber(v any) float64 {
+	switch n := v.(type) {
+	case float64:
+		return n
+	case json.Number:
+		f, err := n.Float64()
+		if err != nil {
+			return 0
+		}
+
+		return f
+	case int:
+		return float64(n)
+	default:
+		return 0
+	}
+}
+
 // TestDescWithInstructions pins the N48/M08 tool-description enrichment: every
 // registered tool's Description must name the guidance resource URI
 // (mcp-proxmox://guidance/tools) as the tool-surface pointer, whether or not the

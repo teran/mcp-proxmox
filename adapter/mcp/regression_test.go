@@ -88,7 +88,7 @@ func TestMutationTool_VMCreate_OutputsNumericVMID(t *testing.T) {
 	assert.False(t, res.IsError)
 	sc, ok := res.StructuredContent.(map[string]any)
 	require.True(t, ok)
-	assert.Equal(t, float64(141), sc["vmid"], "pve_vm_create must surface the numeric vmid")
+	assert.Equal(t, float64(141), asNumber(sc["vmid"]), "pve_vm_create must surface the numeric vmid")
 }
 
 // TestMutationTool_HAAdd_NoNodesSuccess guards Bug 2's no-nodes path:
